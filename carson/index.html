@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carson: Start here</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bitter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* One calm column, large type, numbered steps. Written for someone who is comfortable with email and a web browser and little else. */
+:root {
+  --paper: #e8e0d2; --panel: #ffffff; --ink: #17231f; --muted: #55645e; --line: #d3c8b6;
+  --accent: #1f3a5f; --accent-soft: #dfe7f1; --warn: #8a5a00; --warn-soft: #fbefd2;
+  --display: "Bitter", Georgia, "Times New Roman", serif;
+  --body: "Atkinson Hyperlegible", Verdana, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1d1510; --panel: #2a1f18; --ink: #eef3f0; --muted: #a6b5ae; --line: #45362b; --accent: #a3c0ea; --accent-soft: #22324a; --warn: #f0c36a; --warn-soft: #3d3215; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { overflow-wrap: break-word; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 20px; line-height: 1.55; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+h1 { font-family: var(--display); font-size: 2.3rem; margin: 0; line-height: 1.15; }
+.tagline { font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: var(--accent); margin: 4px 0 0; }
+h2 { font-family: var(--display); font-size: 1.6rem; margin: 44px 0 10px; line-height: 1.2; }
+h3 { font-family: var(--display); font-size: 1.25rem; margin: 26px 0 6px; }
+p { margin: 0 0 14px; }
+.lede { font-size: 1.15rem; }
+a { color: var(--accent); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin: 16px 0; }
+.note { background: var(--warn-soft); border-left: 6px solid var(--warn); border-radius: 8px; padding: 14px 18px; margin: 16px 0; }
+.todo { background: var(--accent-soft); border: 2px dashed var(--accent); border-radius: 8px; padding: 10px 14px; font-size: 0.95rem; }
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 12px 0; }
+ol.steps > li { counter-increment: step; position: relative; padding: 0 0 18px 62px; min-height: 48px; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--panel); font-family: var(--display); font-weight: 700; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; }
+ol.steps > li > strong:first-child { display: block; font-size: 1.1rem; }
+ul { padding-left: 1.3em; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+.say { font-family: var(--body); font-weight: 700; background: var(--accent-soft); border-radius: 6px; padding: 1px 8px; }
+.choose { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0; }
+.choose .panel { margin: 0; }
+.choose h3 { margin-top: 0; }
+.tag { display: inline-block; font-size: 0.85rem; font-weight: 700; background: var(--accent); color: var(--panel); border-radius: 999px; padding: 2px 12px; margin-bottom: 8px; }
+.good li::marker { content: "✓  "; color: var(--accent); }
+.less li::marker { content: "–  "; }
+.jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+.jump a { display: inline-block; background: var(--accent); color: var(--panel); text-decoration: none; font-weight: 700; border-radius: 8px; padding: 10px 18px; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 2px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+    <path d="M52 5 C33 7 19 21 15 43 L21 44 C33 39 46 27 52 5 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M49 9 C37 21 25 35 11 57" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M40 13 L36 23 M45 19 L30 30 M41 29 L24 38" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M5 60 C14 55 21 63 33 58" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <div>
+    <h1>Carson: Start here</h1>
+    <p class="tagline">Keep your household files, calendars, and todos in proper order.</p>
+  </div>
+</header>
+
+<p class="lede">Carson is a free helper for household paperwork. It works inside Claude, the AI assistant made by Anthropic. You hand Carson a bill, a letter, or a photo of something that came in the mail. Carson reads it, files it in the right place, notes what matters, and tells you if something needs doing.</p>
+
+<p>This page gets you from nothing to a working Carson. Allow about half an hour. You do not need to be good with computers; if you can use email and a web browser, you can do this.</p>
+
+<div class="panel">
+  <h3 style="margin-top:0">Three things Carson never does</h3>
+  <ul>
+    <li>Carson never deletes anything.</li>
+    <li>Carson never sends email or messages to anyone.</li>
+    <li>Carson never pays a bill or moves money.</li>
+  </ul>
+  <p style="margin:0">Carson suggests; you decide. It adds a todo or a calendar event only after you say yes.</p>
+</div>
+
+<h2>What you need</h2>
+<ul>
+  <li><strong>A paid Claude plan.</strong> Carson is free, but it runs inside Claude, and Claude's paid plans are what allow add-ons like Carson. You sign up at <a href="https://claude.ai">claude.ai</a>.</li>
+  <li><strong>A place for your papers.</strong> Either your Google Drive or a folder on your own computer. The next section helps you choose.</li>
+  <li><strong>Optional:</strong> Carson can work with Google Calendar or Outlook calendar, the Todoist todo app, or Gmail or Outlook mail if you use them. If you don't use these already, there is no need to get them now. Carson keeps its own event and todo lists, and you can add these optional extras later if you want to.</li>
+</ul>
+
+<h2>First, choose where your papers will live</h2>
+<p>This is the one real decision. Carson will ask you during setup, so it helps to decide now.</p>
+
+<div class="choose">
+  <div class="panel">
+    <span class="tag">Easiest for most people</span>
+    <h3>In your Google Drive</h3>
+    <ul class="good">
+      <li>Works from your phone, your tablet, or any computer.</li>
+      <li>Carson's morning and evening routines run on their own.</li>
+      <li>No computer has to be left on.</li>
+      <li>Nothing to install; a web browser is enough.</li>
+    </ul>
+    <p><strong>What you give up:</strong></p>
+    <ul class="less">
+      <li><strong>Large files.</strong> Carson cannot save a file bigger than about 3 MB into your Drive for you. A long scan or a big PDF has to be put into Carson's inbox folder by you, with the Google Drive app. Once it is there, Carson files it as usual.</li>
+      <li><strong>Photos are read less surely.</strong> Carson reads the text Google finds in a photo. A paper scanned with the Drive app's Scan button reads well; a quick snapshot may not.</li>
+      <li><strong>Your papers are stored with Google,</strong> under your own Google account.</li>
+      <li><strong>You need a Google account,</strong> and you connect Google Drive, Docs, and Sheets to Claude during setup.</li>
+      <li>Each step is a little slower.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <span class="tag">Papers stay on your machine</span>
+    <h3>In a folder on your computer</h3>
+    <ul class="good">
+      <li>Your papers stay on your own computer.</li>
+      <li>No limit on file size.</li>
+      <li>Carson looks at the pages themselves, so photos and scans are read more surely.</li>
+      <li>No Google account needed.</li>
+    </ul>
+    <p><strong>What you give up:</strong></p>
+    <ul class="less">
+      <li><strong>The computer has to be on.</strong> Carson can reach your papers, and its routines run, only while that computer is switched on, awake, and connected to the internet, with the Claude app open. If it is off or asleep, Carson can't file anything or brief you, even from your phone.</li>
+      <li><strong>You install the Claude app</strong> on a Windows or Mac computer.</li>
+      <li>Setting up the routines takes a few more steps, which Carson walks you through.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="note"><strong>Changing your mind later.</strong> Carson cannot yet move your papers from one place to the other. Switching means setting up again and moving the files yourself. It is worth a minute's thought now.</div>
+
+<h2>Already have a folder of household papers?</h2>
+<p>Carson asks about this during setup. You have three choices, and none of them deletes, renames, or moves anything you already have.</p>
+<ul>
+  <li><strong>Start fresh.</strong> Carson builds a new set of folders, and you hand it papers as they arrive.</li>
+  <li><strong>Keep my folders as they are.</strong> Carson works inside your own folders and files new papers where you would have put them. On a computer, choose your existing folder in the steps below where they say to make a new one.</li>
+  <li><strong>Organize them for me.</strong> Carson builds a tidy new folder and copies your old papers into it, a batch at a time. Your old folder is left exactly as it was, so you keep it as a safety copy until you are happy and choose to delete it yourself. On a computer, Carson will ask you to add your old folder to the chat as well.</li>
+</ul>
+
+<div class="jump">
+  <a href="#drive">I'll use Google Drive</a>
+  <a href="#computer">I'll use a folder on my computer</a>
+</div>
+
+<h2 id="drive">Setting up with Google Drive</h2>
+<p>You can do all of this on a phone, a tablet, or a computer.</p>
+<ol class="steps">
+  <li><strong>Sign in to Claude</strong>Open <a href="https://claude.ai">claude.ai</a> in your web browser and sign in. Use the browser for these first steps, even if you have the Claude app on your phone.</li>
+  <li><strong>Get the Carson file</strong><a href="https://github.com/bartlebot-plugin/carson/raw/main/carson.plugin">Download the file named <strong>carson.plugin</strong></a>. Your browser will save it, usually in a folder called Downloads. You do not need to open it.</li>
+  <li><strong>Add Carson to Claude</strong>In Claude, open <strong>Customize</strong>, then <strong>Plugins</strong>. Choose <strong>Add</strong>, then <strong>Upload plugin</strong>, and pick the carson.plugin file you just saved. Carson now appears in your list of plugins.</li>
+  <li><strong>Start the setup</strong>Start a new chat and type: <span class="say">set up Carson</span>
+    <p>Carson asks one question at a time. When it asks where to keep your papers, choose <strong>Google Drive</strong>.</p></li>
+  <li><strong>Connect Google when Carson asks</strong>Carson shows a Connect button for Google Drive and Google Docs. Tap it and sign in to Google. Carson then asks before it makes a folder called "Carson" in your Drive.</li>
+  <li><strong>Let Carson work on its own</strong>For the routines to run without you, the Google tools must be allowed to act without asking each time. Carson tells you when, and where in Claude's settings to change it.</li>
+</ol>
+<p>That's it. From then on you can use Carson from the Claude app on your phone.</p>
+
+<h2 id="computer">Setting up with a folder on your computer</h2>
+<p>Do this on the Windows or Mac computer that will hold your papers.</p>
+<ol class="steps">
+  <li><strong>Install the Claude app</strong>Download it from <a href="https://claude.com/download">claude.com/download</a>, install it, and sign in.</li>
+  <li><strong>Make a folder for Carson</strong>Make a new, empty folder named <strong>Carson</strong>, somewhere you'll find it again, such as inside Documents. If you already use Dropbox, OneDrive, or iCloud, you can make it inside that folder so it is backed up. (If you want Carson to keep the folders you already have, skip this step and use your existing folder.)</li>
+  <li><strong>Get the Carson file</strong><a href="https://github.com/bartlebot-plugin/carson/raw/main/carson.plugin">Download the file named <strong>carson.plugin</strong></a>. Your browser will save it, usually in a folder called Downloads. You do not need to open it.</li>
+  <li><strong>Add Carson to Claude</strong>In the Claude app, open <strong>Customize</strong>, then <strong>Plugins</strong>. Choose <strong>Add</strong>, then <strong>Upload plugin</strong>, and pick the carson.plugin file.</li>
+  <li><strong>Start the setup</strong>Start a new chat. Use <strong>Add folder</strong> to choose your Carson folder. Then type: <span class="say">set up Carson</span>
+    <p>When Carson asks where to keep your papers, choose <strong>a folder on this computer</strong>.</p></li>
+  <li><strong>Keep the computer awake</strong>In the Claude app's settings, turn on <strong>Keep computer awake</strong>, so the computer doesn't doze off before a routine runs. Closing a laptop's lid still puts it to sleep.</li>
+</ol>
+
+<h2>What setup is like</h2>
+<p>Carson interviews you for about fifteen minutes: who is in your household, what kinds of paperwork you have, which apps you use, and how you'd like it to behave. Then you file one document together so you can see how it works. You can stop at any point and pick up where you left off by typing <span class="say">set up Carson</span> again.</p>
+
+<h2>Using Carson day to day</h2>
+<h3>Three ways to hand Carson a paper</h3>
+<ul>
+  <li><strong>Attach it</strong> to a message to Carson, the way you'd attach a photo to a text.</li>
+  <li><strong>Put it in the inbox folder</strong> inside your Carson folder. With Google Drive, the Drive app's Scan button puts a paper straight there.</li>
+  <li><strong>Email it</strong> to your own Carson address, if you set one up (Gmail only for now).</li>
+</ul>
+<h3>Things to say</h3>
+<ul>
+  <li><span class="say">file this</span> or <span class="say">check my inbox</span></li>
+  <li><span class="say">where is my car insurance policy?</span></li>
+  <li><span class="say">brief me</span> for what's on today</li>
+  <li><span class="say">show me my desk</span> for your own page of todos and dates</li>
+  <li><span class="say">set up my budget</span> if you'd like Carson to track spending</li>
+  <li><span class="say">bring in my old papers</span> to carry on organizing a folder you already had</li>
+  <li><span class="say">what can you do?</span> whenever you're unsure</li>
+</ul>
+
+<h2>Sharing Carson with your household</h2>
+<p>Two or more adults in one household can each use Carson on the same set of papers. Each person gets their own inbox, todos, briefings, and desk. The papers and Carson's notes about them are shared.</p>
+<ol class="steps">
+  <li><strong>The first person sets Carson up</strong>Follow this page as usual. That person becomes the owner, who can change the folders and filing rules.</li>
+  <li><strong>The owner opens it up</strong>The owner types: <span class="say">share Carson with Sam</span>
+    <p>Carson explains what sharing means and tells the owner how to share the folder itself. With Google Drive, the owner shares the Carson folder with the other person's Google account. With a folder on a computer, the folder needs to be inside a syncing service both people use, such as Dropbox or OneDrive. Carson never shares a folder or invites anyone for you.</p></li>
+  <li><strong>The other person joins</strong>They need their own paid Claude plan. They add Carson to their own Claude, as in the steps above, and type: <span class="say">set up Carson</span>
+    <p>Carson knows they are joining and asks only about their own apps and routines.</p></li>
+</ol>
+<p>When one person files something for the whole household, such as a child's game, Carson puts it on your shared family calendar if you have one. If you don't, it offers the event to the others, and each person's own Carson asks whether to add it. Tell Carson what you do and don't want to hear about, and it remembers.</p>
+<div class="note"><strong>A shared folder is shared in full.</strong> Everyone you share with can open every paper in it, including health and money papers. Carson cannot keep one person's papers from another. Keep anything private outside the Carson folder.</div>
+
+<h2>Taking a break, or stopping</h2>
+<p>Type <span class="say">pause Carson</span> or <span class="say">stop Carson</span>. Carson turns off its routines, or shows you how, and tells you what is left. Your papers and notes stay where they are. To come back, type <span class="say">set up Carson</span>.</p>
+
+<h2>Please read</h2>
+<ul>
+  <li><strong>Carson is not a financial, tax, legal, or medical adviser.</strong> It organizes and summarizes. It does not tell you what to do with your money, your taxes, your health, or your legal affairs.</li>
+  <li><strong>Carson can make mistakes.</strong> Check dates, amounts, and deadlines against the original document before you rely on them.</li>
+  <li><strong>You are responsible for your own security.</strong> That means your computer, your Claude, Google, and email accounts, your Carson folder, and your backups. Use a strong password and two-step sign-in.</li>
+  <li><strong>Your documents are read by Claude,</strong> the AI service you are signed in to, under your own Claude plan and Anthropic's terms and privacy policy. Apps you connect (Google, Microsoft, Todoist) work under their own terms.</li>
+  <li><strong>No warranty.</strong> Carson is free software, provided as is.</li>
+</ul>
+
+<h2>Your privacy</h2>
+<p>Carson has no server and no account of its own. It sends nothing to its author. Everything Carson knows about you is in your own Carson folder and your own Claude account, where you can read it, change it, or delete it.</p>
+<p>The only personal information the author ever holds is an email address you choose to share by writing for help. It is used to answer you and, if you ask, to tell you about updates. It is never used for marketing and never shared.</p>
+
+<h2>Help</h2>
+<ul>
+  <li>Ask Carson itself: <span class="say">what can you do?</span> or <span class="say">how do I…?</span></li>
+  <li>For adding a plugin to Claude, Anthropic's own guide is <a href="https://support.claude.com/en/articles/13837440">Use plugins in Claude</a>.</li>
+  <li>Questions and problems with Carson: <a href="mailto:hello@bartlebot.com">hello@bartlebot.com</a></li>
+</ul>
+
+<footer>
+  <p>Carson is free software under the GNU General Public License, version 3. It is not made by, or affiliated with, Anthropic.</p>
+  <p>A lawyer? Carson's sibling for law practice is at <a href="https://bartlebot.com">bartlebot.com</a>.</p>
+</footer>
+
+</div>
+</body>
+</html>
