@@ -35,6 +35,7 @@
   .masthead nav a:nth-child(1) { --spine: #3d4d63; }
   .masthead nav a:nth-child(2) { --spine: var(--oxblood); }
   .masthead nav a:nth-child(3) { --spine: var(--lamp); }
+  .masthead nav a:nth-child(4) { --spine: var(--brass); }
   .masthead nav a:hover { transform: translate(-1px, -2px); box-shadow: 5px 6px 0 var(--brass-light); }
   @media (prefers-reduced-motion: reduce) { .masthead nav a { transition: none; } .masthead nav a:hover { transform: none; } }
   .banner { display: block; width: 100%; height: auto; }
@@ -43,6 +44,7 @@
   .ledge h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.25; margin: 0; max-width: 34rem; }
   .button { display: inline-block; background: var(--lamp); color: #fff; text-decoration: none; font-weight: 600; padding: 0.8rem 1.4rem; border-radius: 3px; border: 2px solid var(--ink); }
   .button:hover { background: #3f5830; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
   main section { padding: 4rem 0; }
   h2 { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.2; margin: 0 0 1rem; }
@@ -104,7 +106,8 @@
     <nav aria-label="Page sections">
       <a href="#what">What it does</a>
       <a href="#terms">How it runs</a>
-      <a href="https://tally.so/r/J1lJ1J">Request a trial</a>
+      <a href="#install">Install</a>
+      <a href="#newsletter">Newsletter</a>
     </nav>
   </div>
   <div class="wrap">
@@ -113,7 +116,10 @@
   <div class="ledge">
     <div class="wrap">
       <h1>A litigation toolkit that runs inside Claude and keeps your case file in order.</h1>
-      <a class="button" href="https://tally.so/r/J1lJ1J">Request a free trial</a>
+      <div class="actions">
+        <a class="button" href="#install">Install BartleBot</a>
+        <a class="button" href="https://bartlebot.substack.com">Subscribe for updates</a>
+      </div>
     </div>
   </div>
 </header>
@@ -228,18 +234,20 @@
   </div>
 </section>
 
-<section class="trial" id="trial">
+<section class="trial" id="install">
   <div class="wrap">
     <div class="box">
-      <h2>Request a free trial</h2>
-      <p>BartleBot is shared by invitation during the evaluation period. The request form asks for:</p>
+      <h2>Install BartleBot</h2>
+      <p>BartleBot is free to download from <a href="https://github.com/bartlebot-plugin/bartlebot">GitHub</a>. By installing it, you accept the <a href="license.html">BartleBot License</a>. You need the Claude desktop app, on a plan that supports plugins, and Microsoft Word.</p>
       <ol>
-        <li>Your name and firm</li>
-        <li>Your state and practice area</li>
-        <li>The email address to invite</li>
-        <li>Your acceptance of the <a href="license.html">BartleBot License</a></li>
+        <li>In the Claude desktop app, select <strong>Plugins</strong> in the sidebar.</li>
+        <li>Select <strong>Add</strong>, then <strong>Add marketplace</strong>.</li>
+        <li>Enter <code>bartlebot-plugin/bartlebot</code>.</li>
+        <li>Install <strong>BartleBot</strong> from the list of plugins.</li>
+        <li>Turn on automatic syncing for the <code>bartlebot-plugin/bartlebot</code> marketplace, so you receive updates.</li>
+        <li>Follow the <a href="https://github.com/bartlebot-plugin/bartlebot/blob/main/GETTING-STARTED.md">Getting Started guide</a> to connect your case folder and apps, then type <code>/bartlebot:setup</code>.</li>
       </ol>
-      <a class="button" href="https://tally.so/r/J1lJ1J">Open the trial request form</a>
+      <a class="button" href="https://github.com/bartlebot-plugin/bartlebot">View BartleBot on GitHub</a>
     </div>
   </div>
 </section>
